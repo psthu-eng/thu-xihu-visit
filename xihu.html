@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>國立溪湖高中 × 東海大學社會科學院 參訪行程</title>
+<style>
+  /* 基本設定 */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --primary: #1f4e79;       /* 東海大學深藍 */
+    --secondary: #2e75b6;
+    --accent: #c00000;        /* 黛紅點綴 */
+    --light: #f4f7fa;
+    --gray: #555;
+    --white: #ffffff;
+    --success: #2e7d32;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "微軟正黑體", "PingFang TC", sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: var(--white);
+  }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+
+  /* 導覽列 */
+  header {
+    position: sticky;
+    top: 0;
+    background: var(--primary);
+    color: var(--white);
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  .nav-links a {
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 0.8; }
+
+  /* 英雄區 */
+  .hero {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: var(--white);
+    text-align: center;
+    padding: 4rem 1rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+  }
+
+  .hero .meta {
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero .meta span {
+    background: rgba(255,255,255,0.15);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+  }
+
+  /* 容器 */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  section {
+    margin-bottom: 3rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    color: var(--primary);
+    border-left: 6px solid var(--accent);
+    padding-left: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .card {
+    background: var(--light);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .card h3 {
+    color: var(--secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  /* 行程表 */
+  .schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .schedule-table th,
+  .schedule-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .schedule-table th {
+    background: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .schedule-table tr:hover { background: #f0f5fa; }
+
+  .time-col {
+    font-weight: bold;
+    color: var(--secondary);
+    width: 150px;
+    white-space: nowrap;
+  }
+
+  /* 展開詳情 */
+  .detail {
+    display: none;
+    padding: 1rem;
+    background: #eef3f8;
+    border-left: 4px solid var(--secondary);
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  .toggle-btn {
+    background: none;
+    border: none;
+    color: var(--secondary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 1rem;
+    text-decoration: underline;
+  }
+
+  .toggle-btn:hover { color: var(--accent); }
+
+  /* 報名表單 */
+  .form-card {
+    background: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(31,78,121,0.1);
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 600px) {
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  input {
+    padding: 0.7rem 0.9rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(46,117,182,0.15);
+  }
+
+  input:invalid:not(:placeholder-shown) {
+    border-color: var(--accent);
+  }
+
+  .submit-btn {
+    grid-column: 1 / -1;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    transition: background 0.2s;
+  }
+
+  .submit-btn:hover {
+    background: var(--secondary);
+  }
+
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  /* 表單回饋訊息 */
+  #formMsg {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 6px;
+    display: none;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  #formMsg.success {
+    background: #e8f5e9;
+    color: var(--success);
+    border: 1px solid var(--success);
+    display: block;
+  }
+
+  /* 聯絡區 */
+  .contact {
+    background: var(--primary);
+    color: var(--white);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+  }
+
+  .contact h2 { color: var(--white); border-left: none; padding-left: 0; }
+
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    color: #777;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  /* 響應式 */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.6rem; }
+    .hero .meta { flex-direction: column; align-items: center; gap: 0.5rem; }
+    .schedule-table th, .schedule-table td { padding: 0.7rem 0.5rem; font-size: 0.9rem; }
+    .time-col { width: auto; display: block; }
+    .form-card { padding: 1.5rem; }
+  }
+
+  /* 回到頂部 */
+  #topBtn {
+    display: none;
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 99;
+  }
+
+  #topBtn:hover { background: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">東海大學 社會科學院</div>
+    <div class="nav-links">
+      <a href="#about">參訪目的</a>
+      <a href="#people">參訪人員</a>
+      <a href="#schedule">行程表</a>
+      <a href="#register">線上報名</a>
+      <a href="#contact">聯絡方式</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>國立溪湖高中 × 東海大學社會科學院</h1>
+  <p>參訪行程簡介</p>
+  <div class="meta">
+    <span>📅 2027 年 1 月 25 日（星期一）</span>
+    <span>🕒 10:00 ～ 15:00</span>
+    <span>📍 東海大學 台中校區</span>
+  </div>
+</section>
+
+<div class="container">
+
+  <section id="about">
+    <h2>參訪目的</h2>
+    <div class="card">
+      <p>促進國立溪湖高中學生認識與了解東海大學社會科學院及院內政治學系、經濟學系、社會學系、社會工作學系、行政管理暨政策學系等科系相關研讀內容。</p>
+      <p>並帶領導覽參觀東海大學校園，期能透過參訪體驗東海大學學生的校園生活。</p>
+    </div>
+  </section>
+
+  <section id="people">
+    <h2>參訪人員</h2>
+    <div class="card">
+      <h3>社會組學生</h3>
+      <p>預計 35 人（分 5 組，每組 7 名同學）</p>
+    </div>
+  </section>
+
+  <section id="schedule">
+    <h2>預定行程</h2>
+    <table class="schedule-table">
+      <thead>
+        <tr>
+          <th>時間</th>
+          <th>內容</th>
+          <th>說明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="time-col">09:30 ～ 10:00</td>
+          <td>抵達東海大學</td>
+          <td></td>
+        </tr>
+        <tr>
+          <td class="time-col">10:00 ～ 11:00</td>
+          <td>簡介：社會科學學什麼？</td>
+          <td>
+            <button class="toggle-btn" onclick="toggleDetail('d1')">展開詳情</button>
+            <div class="detail" id="d1">主講人：社會科學院院長 王篤強</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="time-col">11:00 ～ 13:00</td>
+          <td>校園導覽 &amp; 東海別墅午餐</td>
+          <td>
+            <button class="toggle-btn" onclick="toggleDetail('d2')">展開詳情</button>
+            <div class="detail" id="d2">導覽東海大學校園，於東海別墅用午餐。</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="time-col">13:00 ～ 14:00</td>
+          <td>科系介紹選修（一）</td>
+          <td>
+            <button class="toggle-btn" onclick="toggleDetail('d3')">展開詳情</button>
+            <div class="detail" id="d3">由社會科學院下屬科系介紹相關研讀內容。</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="time-col">14:00 ～ 15:00</td>
+          <td>科系介紹選修（二）</td>
+          <td>
+            <button class="toggle-btn" onclick="toggleDetail('d4')">展開詳情</button>
+            <div class="detail" id="d4">繼續介紹另一個科系，加深對社會科學領域的了解。</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="time-col">15:00 ～ 15:10</td>
+          <td>大合照</td>
+          <td>地點：社科院中庭</td>
+        </tr>
+        <tr>
+          <td class="time-col">15:10 ～</td>
+          <td>賦歸</td>
+          <td>行程結束，返回學校。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="register">
+    <h2>線上報名</h2>
+    <div class="form-card">
+      <form id="registerForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="name">姓名 <span style="color:var(--accent);">*</span></label>
+            <input type="text" id="name" name="name" placeholder="例如：陳小明" required maxlength="50">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">手機號碼 <span style="color:var(--accent);">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="例如：0912345678" required pattern="09\d{8}" maxlength="10">
+          </div>
+
+          <div class="form-group full">
+            <label for="email">電子信箱 <span style="color:var(--accent);">*</span></label>
+            <input type="email" id="email" name="email" placeholder="例如：student@example.com" required maxlength="100">
+          </div>
+
+          <button type="submit" class="submit-btn">送出報名</button>
+        </div>
+      </form>
+      <div id="formMsg"></div>
+    </div>
+    <p style="text-align:center; font-size:0.9rem; color:#666; margin-top:0.5rem;">
+      ※ 此為前端示範表單，實際送出需串接後端或表單服務（如 Formspree、Google Forms 等）。
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>聯絡與 enquiry</h2>
+    <div class="contact">
+      <p>如有參訪相關問題，歡迎洽詢東海大學社會科學院。</p>
+      <p style="margin-top:1rem; font-weight:bold;">東海大學 社會科學院</p>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  本頁面僅為參訪行程簡介示範，內容依據您提供的資料整理。
+</footer>
+
+<button id="topBtn" title="回到頂部">↑</button>
+
+<script>
+  // 展開/收合行程詳情
+  function toggleDetail(id) {
+    const el = document.getElementById(id);
+    if (el.style.display === "block") {
+      el.style.display = "none";
+    } else {
+      el.style.display = "block";
+    }
+  }
+
+  // 報名表單送出處理（僅為前端示範）
+  const form = document.getElementById("registerForm");
+  const msg = document.getElementById("formMsg");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+
+    // 簡易驗證
+    if (!name || !phone || !email) {
+      msg.className = "";
+      msg.textContent = "請填寫所有必填欄位。";
+      msg.style.display = "block";
+      return;
+    }
+
+    // 手機格式驗證 (09開頭共10碼)
+    const phoneRegex = /^09\d{8}$/;
+    if (!phoneRegex.test(phone)) {
+      msg.className = "";
+      msg.textContent = "手機號碼格式不正確，請輸入 09 開頭共 10 碼的號碼。";
+      msg.style.display = "block";
+      return;
+    }
+
+    // 顯示成功訊息（模擬）
+    msg.className = "success";
+    msg.textContent = `報名已送出（示範）：${name} / ${phone} / ${email}`;
+    msg.style.display = "block";
+
+    // 在 console 印出資料，實際使用時可替換為 fetch 送至後端
+    console.log("報名資料：", { name, phone, email });
+
+    form.reset();
+  });
+
+  // 回到頂部按鈕
+  const topBtn = document.getElementById("topBtn");
+  window.onscroll = function() {
+    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+      topBtn.style.display = "block";
+    } else {
+      topBtn.style.display = "none";
+    }
+  };
+  topBtn.onclick = function() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // 導覽列平滑捲動
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
